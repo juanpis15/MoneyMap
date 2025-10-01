@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <!-- GRUPO PRINCIPAL -->
+    <group
+        android:id="@+id/group_main"
+        android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_perfil"
+            android:icon="@drawable/ic_person_24"
+            android:title="@string/menu_perfil"
+            android:checked="true" />
+
+        <item
+            android:id="@+id/nav_fotos"
+            android:icon="@drawable/ic_camera_24"
+            android:title="@string/menu_fotos" />
+
+        <item
+            android:id="@+id/nav_videos"
+            android:icon="@drawable/ic_play_circle_24"
+            android:title="@string/menu_videos" />
+
+        <item
+            android:id="@+id/nav_web"
+            android:icon="@drawable/ic_web_24"
+            android:title="@string/menu_web" />
+
+        <item
+            android:id="@+id/nav_acciones"
+            android:icon="@drawable/ic_flash_24"
+            android:title="@string/menu_acciones" />
+
+    </group>
+
+    <!-- HERRAMIENTAS -->
+    <item android:title="@string/menu_category_tools">
+        <menu>
+            <group
+                android:id="@+id/group_tools"
+                android:checkableBehavior="single">
+
+                <item
+                    android:id="@+id/nav_reportes"
+                    android:icon="@drawable/ic_assessment_24"
+                    android:title="@string/menu_reportes" />
+
+                <item
+                    android:id="@+id/nav_metas"
+                    android:icon="@drawable/ic_savings_24"
+                    android:title="@string/menu_metas" />
+
+                <item
+                    android:id="@+id/nav_calculadora"
+                    android:icon="@drawable/ic_calculate_24"
+                    android:title="@string/menu_calculadora" />
+
+            </group>
+        </menu>
+    </item>
+
+    <!-- CONFIGURACIÓN -->
+    <item android:title="@string/menu_category_config">
+        <menu>
+            <group
+                android:id="@+id/group_config"
+                android:checkableBehavior="none">
+
+                <item
+                    android:id="@+id/nav_configuracion"
+                    android:icon="@drawable/ic_settings_black_24dp"
+                    android:title="@string/menu_configuracion" />
+
+                <item
+                    android:id="@+id/nav_ayuda"
+                    android:icon="@drawable/ic_help_24"
+                    android:title="@string/menu_ayuda" />
+
+                <item
+                    android:id="@+id/nav_acerca"
+                    android:icon="@drawable/ic_info_24"
+                    android:title="@string/menu_acerca" />
+
+            </group>
+        </menu>
+    </item>
+
+</menu>

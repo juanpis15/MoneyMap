@@ -1,0 +1,63 @@
+<resources>
+<!-- Información básica de la app -->
+<string name="app_name">MoneyMap</string>
+<string name="app_subtitle">Rastreador de Gastos Personales</string>
+<string name="app_description">Gestiona tus finanzas inteligentemente</string>
+
+<!-- Navigation Drawer -->
+<string name="navigation_drawer_open">Abrir menú de navegación</string>
+<string name="navigation_drawer_close">Cerrar menú de navegación</string>
+<string name="nav_header_title">MoneyMap</string>
+<string name="nav_header_subtitle">Gestiona tus finanzas inteligentemente</string>
+<string name="nav_header_desc">Logo MoneyMap</string>
+
+<!-- Opciones del menú principal -->
+<string name="menu_perfil">Perfil Financiero</string>
+<string name="menu_fotos">Galería de Recibos</string>
+<string name="menu_videos">Videos Educativos</string>
+<string name="menu_web">Servicios Bancarios</string>
+<string name="menu_acciones">Acciones Rápidas</string>
+
+<!-- Categorías del menú -->
+<string name="menu_category_main">Principal</string>
+<string name="menu_category_tools">Herramientas</string>
+<string name="menu_category_config">Configuración</string>
+
+<!-- Herramientas adicionales -->
+<string name="menu_reportes">Reportes e Informes</string>
+<string name="menu_metas">Metas de Ahorro</string>
+<string name="menu_calculadora">Calculadora Financiera</string>
+
+<!-- Configuración -->
+<string name="menu_configuracion">Configuración</string>
+<string name="menu_ayuda">Ayuda y Soporte</string>
+<string name="menu_acerca">Acerca de MoneyMap</string>
+
+<!-- Acciones comunes -->
+<string name="action_add">Agregar</string>
+<string name="action_edit">Editar</string>
+<string name="action_delete">Eliminar</string>
+<string name="action_save">Guardar</string>
+<string name="action_cancel">Cancelar</string>
+<string name="action_share">Compartir</string>
+
+<!-- FAB -->
+<string name="fab_add_expense">Agregar gasto rápido</string>
+
+<!-- Descripciones -->
+<string name="desc_perfil">Presupuesto y metas de ahorro</string>
+<string name="desc_fotos">Fotos de facturas y recibos</string>
+<string name="desc_videos">Tutoriales financieros</string>
+<string name="desc_web">Conectar cuentas externas</string>
+<string name="desc_acciones">Registrar gastos y reportes</string>
+
+<!-- Strings for errors -->
+<string name="image_view_item_transform_content_description">Image view item transform content description</string>
+<string name="fab_content_description">Floating action button</string>
+<string name="menu_transform">Transform</string>
+<string name="menu_reflow">Reflow</string>
+<string name="menu_slideshow">Slideshow</string>
+<string name="menu_settings">Settings</string>
+<string name="action_settings">Settings</string>
+
+</resources>
