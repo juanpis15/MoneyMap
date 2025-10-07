@@ -12,6 +12,8 @@ import android.widget.TextView
 import android.view.View
 import android.view.ViewGroup
 import android.view.LayoutInflater
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
@@ -289,50 +291,258 @@ class PerfilFragment : Fragment() {
 
 
 
-
-
-
 class FotosFragment : Fragment() {
+
+    private lateinit var recyclerFotos: RecyclerView
+    private lateinit var btnTomarFoto: Button
+    private lateinit var fotosAdapter: RecibosSimpleAdapter
+
     override fun onCreateView(
-        inflater: android.view.LayoutInflater,
-        container: android.view.ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): android.view.View {
-        return android.widget.TextView(requireContext()).apply {
-            text = "Galería de Recibos\n\n• Tomar fotos de recibos\n• Ver galería de imágenes\n• Asociar con gastos"
-            setPadding(32, 32, 32, 32)
-            textSize = 16f
-            setBackgroundColor(android.graphics.Color.parseColor("#F8F9FA"))
+    ): View? {
+        val view = inflater.inflate(R.layout.fragment_fotos, container, false)
+
+        recyclerFotos = view.findViewById(R.id.recycler_fotos)
+        btnTomarFoto = view.findViewById(R.id.btn_tomar_foto)
+
+        setupRecyclerView()
+        setupClickListeners()
+        loadRecibos()
+
+        return view
+    }
+
+    private fun setupRecyclerView() {
+        fotosAdapter = RecibosSimpleAdapter { recibo ->
+            showSnackbar("Viendo: ${recibo.nombre}")
         }
+
+        recyclerFotos.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = fotosAdapter
+        }
+    }
+
+    private fun setupClickListeners() {
+        btnTomarFoto.setOnClickListener {
+            showSnackbar("Abriendo cámara...")
+        }
+    }
+
+    private fun loadRecibos() {
+        val recibos = listOf(
+            ReciboSimple(1, "Recibo Supermercado", "15 Sep 2025"),
+            ReciboSimple(2, "Factura Servicios", "10 Sep 2025"),
+            ReciboSimple(3, "Ticket Gasolina", "8 Sep 2025"),
+            ReciboSimple(4, "Cine", "5 Sep 2025"),
+            ReciboSimple(5, "Farmacia", "3 Sep 2025")
+        )
+
+        fotosAdapter.updateRecibos(recibos)
+    }
+
+    private fun showSnackbar(message: String) {
+        view?.let { v ->
+            Snackbar.make(v, message, Snackbar.LENGTH_SHORT).show()
+        }
+    }
+}
+data class ReciboSimple(
+    val id: Int,
+    val nombre: String,
+    val fecha: String
+)
+class RecibosSimpleAdapter(
+    private val onVerClick: (ReciboSimple) -> Unit
+) : RecyclerView.Adapter<RecibosSimpleAdapter.ViewHolder>() {
+
+    private var recibos = listOf<ReciboSimple>()
+
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvNombre: TextView = itemView.findViewById(R.id.tv_nombre_recibo)
+        val tvFecha: TextView = itemView.findViewById(R.id.tv_fecha_recibo)
+        val btnVer: Button = itemView.findViewById(R.id.btn_ver_recibo)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_recibo, parent, false)
+        return ViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val recibo = recibos[position]
+
+        holder.tvNombre.text = recibo.nombre
+        holder.tvFecha.text = recibo.fecha
+        holder.btnVer.setOnClickListener { onVerClick(recibo) }
+    }
+
+    override fun getItemCount() = recibos.size
+
+    fun updateRecibos(nuevosRecibos: List<ReciboSimple>) {
+        recibos = nuevosRecibos
+        notifyDataSetChanged()
     }
 }
 
 class VideosFragment : Fragment() {
+
+    private lateinit var recyclerVideos: RecyclerView
+    private lateinit var tvVideoActual: TextView
+    private lateinit var videosAdapter: VideosSimpleAdapter
+
     override fun onCreateView(
-        inflater: android.view.LayoutInflater,
-        container: android.view.ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): android.view.View {
-        return android.widget.TextView(requireContext()).apply {
-            text = "Videos Educativos\n\n• Tutoriales financieros\n• Consejos de ahorro\n• Educación financiera"
-            setPadding(32, 32, 32, 32)
-            textSize = 16f
-            setBackgroundColor(android.graphics.Color.parseColor("#F8F9FA"))
+    ): View? {
+        val view = inflater.inflate(R.layout.fragment_videos, container, false)
+
+        recyclerVideos = view.findViewById(R.id.recycler_videos)
+        tvVideoActual = view.findViewById(R.id.tv_video_actual)
+
+        setupRecyclerView()
+        loadVideos()
+
+        return view
+    }
+
+    private fun setupRecyclerView() {
+        videosAdapter = VideosSimpleAdapter { video ->
+            onVideoClick(video)
+        }
+
+        recyclerVideos.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = videosAdapter
+        }
+    }
+
+    private fun loadVideos() {
+        val videos = listOf(
+            VideoSimple(1, "Cómo crear un presupuesto mensual", "5:30", false),
+            VideoSimple(2, "Técnicas de ahorro para principiantes", "8:15", true),
+            VideoSimple(3, "Inversiones básicas para jóvenes", "12:40", false),
+            VideoSimple(4, "Control de gastos hormiga", "6:25", false),
+            VideoSimple(5, "Planificación financiera familiar", "10:00", true)
+        )
+
+        videosAdapter.updateVideos(videos)
+    }
+
+    private fun onVideoClick(video: VideoSimple) {
+        tvVideoActual.text = video.titulo
+        showSnackbar("Reproduciendo: ${video.titulo}")
+    }
+
+    private fun showSnackbar(message: String) {
+        view?.let { v ->
+            Snackbar.make(v, message, Snackbar.LENGTH_SHORT).show()
         }
     }
 }
 
+// Modelo simplificado para video
+data class VideoSimple(
+    val id: Int,
+    val titulo: String,
+    val duracion: String,
+    val esFavorito: Boolean
+)
+
+// Adapter simplificado
+class VideosSimpleAdapter(
+    private val onVideoClick: (VideoSimple) -> Unit
+) : RecyclerView.Adapter<VideosSimpleAdapter.ViewHolder>() {
+
+    private var videos = listOf<VideoSimple>()
+
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvTitulo: TextView = itemView.findViewById(R.id.tv_titulo_video)
+        val tvDuracion: TextView = itemView.findViewById(R.id.tv_duracion_video)
+        val tvEstado: TextView = itemView.findViewById(R.id.tv_estado_video)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_video, parent, false)
+        return ViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val video = videos[position]
+
+        holder.tvTitulo.text = video.titulo
+        holder.tvDuracion.text = "Duración: ${video.duracion}"
+
+        // Mostrar estrella si es favorito
+        if (video.esFavorito) {
+            holder.tvEstado.visibility = View.VISIBLE
+            holder.tvEstado.text = "⭐"
+        } else {
+            holder.tvEstado.visibility = View.GONE
+        }
+
+        holder.itemView.setOnClickListener { onVideoClick(video) }
+    }
+
+    override fun getItemCount() = videos.size
+
+    fun updateVideos(nuevosVideos: List<VideoSimple>) {
+        videos = nuevosVideos
+        notifyDataSetChanged()
+    }
+}
+
 class WebFragment : Fragment() {
+
     override fun onCreateView(
-        inflater: android.view.LayoutInflater,
-        container: android.view.ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): android.view.View {
-        return android.widget.TextView(requireContext()).apply {
-            text = "Servicios Bancarios\n\n• WebView seguro\n• Conexión bancaria\n• Herramientas de inversión"
-            setPadding(32, 32, 32, 32)
-            textSize = 16f
-            setBackgroundColor(android.graphics.Color.parseColor("#F8F9FA"))
+    ): View? {
+        val view = inflater.inflate(R.layout.fragment_web, container, false)
+
+        setupButtons(view)
+
+        return view
+    }
+
+    private fun setupButtons(view: View) {
+        view.findViewById<Button>(R.id.btn_bancolombia).setOnClickListener {
+            abrirServicio("Bancolombia", "https://www.bancolombia.com")
+        }
+
+        view.findViewById<Button>(R.id.btn_bogota).setOnClickListener {
+            abrirServicio("Banco de Bogotá", "https://www.bancodebogota.com")
+        }
+
+        view.findViewById<Button>(R.id.btn_davivienda).setOnClickListener {
+            abrirServicio("Davivienda", "https://www.davivienda.com")
+        }
+
+        view.findViewById<Button>(R.id.btn_bbva).setOnClickListener {
+            abrirServicio("BBVA", "https://www.bbva.com.co")
+        }
+
+        view.findViewById<Button>(R.id.btn_inversiones).setOnClickListener {
+            abrirServicio("Herramientas de Inversión", "https://www.investing.com")
+        }
+    }
+
+    private fun abrirServicio(nombre: String, url: String) {
+        showSnackbar("Abriendo $nombre...")
+        // TODO: En producción, abrir WebView o navegador externo
+        // val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        // startActivity(intent)
+    }
+
+    private fun showSnackbar(message: String) {
+        view?.let { v ->
+            Snackbar.make(v, message, Snackbar.LENGTH_SHORT).show()
         }
     }
 }
